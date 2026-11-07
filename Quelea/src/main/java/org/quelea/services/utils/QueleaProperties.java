@@ -965,7 +965,7 @@ public final class QueleaProperties extends SortedProperties {
      * @return the true to show extra toolbar options.
      */
     public boolean getShowExtraLivePanelToolbarOptions() {
-        return Boolean.parseBoolean(getProperty(showExtraLivePanelToolbarOptionsKey, "false"));
+        return Boolean.parseBoolean(getProperty(showExtraLivePanelToolbarOptionsKey, "true"));
     }
 
     /** Whether PiP temporarily hides Quelea's main projection window. */
