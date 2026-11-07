@@ -123,6 +123,9 @@ public class PreferencesDialog extends Stage {
             }
             QueleaApp.get().getMainWindow().refreshPictureInPictureProjectionVisibility();
             displayPanel.setDisplayChange(false);
+            if (QueleaApp.get().getProjectionWindow() != null) {
+                QueleaApp.get().getProjectionWindow().updateBackgroundColour();
+            }
             QueleaApp.get().getMainWindow().getMainPanel().getSchedulePanel().getThemeNode().refresh();
             if (!getBibleVersionSettings().equals(previousBibleVersions)) {
                 QueleaApp.get().getMainWindow().getMainPanel().getLibraryPanel().getBiblePanel().resetVersions();

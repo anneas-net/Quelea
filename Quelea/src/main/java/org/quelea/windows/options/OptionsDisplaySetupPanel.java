@@ -33,6 +33,9 @@ import org.quelea.windows.main.QueleaApp;
 import java.util.HashMap;
 import org.quelea.windows.style.QueleaIcon;
 
+import static org.quelea.services.utils.QueleaPropertyKeys.projectorBackgroundColorKey;
+import static org.quelea.windows.options.PreferencesDialog.getColorPicker;
+
 /**
  * A panel that the user uses to set up the displays that match to the outputs.
  * <p/>
@@ -69,7 +72,11 @@ public class OptionsDisplaySetupPanel {
                 projectorScreen.getGroup(),
                 stageScreen.getGroup(),
                 getPictureInPictureGroup(),
-                logoGroup.getGroup()
+                logoGroup.getGroup(),
+                Group.of(LabelGrabber.INSTANCE.getLabel("projector.background.heading"),
+                        getColorPicker(LabelGrabber.INSTANCE.getLabel("projector.background.colour"),
+                                QueleaProperties.get().getProjectorBackgroundColor())
+                                .customKey(projectorBackgroundColorKey))
         );
     }
 
