@@ -37,7 +37,12 @@ public class MultimediaDrawer extends DisplayableDrawer {
         getCanvas().getChildren().add(0, imageView);
 
         ImageView background = getCanvas().getNewImageView();
-        background.setImage(Utils.getImageFromColour(QueleaProperties.get().getStageBackgroundColor()));
+        // Fill around the video with the projector background colour (black by
+        // default). This used to use the stage view colour on every screen, so
+        // a white stage view background made white bars around videos.
+        background.setImage(Utils.getImageFromColour(getCanvas().isStageView()
+                ? QueleaProperties.get().getStageBackgroundColor()
+                : QueleaProperties.get().getProjectorBackgroundColor()));
         getCanvas().getChildren().add(0, background);
 
         if(!Objects.equals(vidDisplay.getUri(), uri)) {
